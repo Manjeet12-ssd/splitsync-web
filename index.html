@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SplitSync — Offline-First Kanban & Sprint Engine</title>
+    <meta
+      name="description"
+      content="Offline-first, real-time-feeling collaborative Kanban, List, and Sprint Timeline workspace powered by React 19, TanStack Query, Zustand, dnd-kit, and IndexedDB."
+    />
+    <meta name="theme-color" content="#09090b" />
+    <meta property="og:title" content="SplitSync — Offline-First Kanban & Sprint Engine" />
+    <meta
+      property="og:description"
+      content="Optimistic UI updates, persistent IndexedDB offline queue, accessible drag-and-drop, Undo/Redo, and URL-synced filtering."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-banner.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('ss-theme');
+          const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
